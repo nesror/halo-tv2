@@ -200,6 +200,8 @@ class TestIntegrationMapping(unittest.TestCase):
         self.assertEqual(icon.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
         workflow = ROOT / ".github" / "workflows" / "hacs.yml"
         self.assertIn("hacs/action", workflow.read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / ".github" / "workflows" / "ha-release.yml").is_file())
+        self.assertTrue((ROOT / "docs" / "releases" / "HA-INTEGRATION-1.0.0.md").is_file())
         for path in [PKG_DIR / "strings.json", *sorted((PKG_DIR / "translations").glob("*.json"))]:
             doc = json.loads(path.read_text(encoding="utf-8"))
             self.assertIn("config", doc)

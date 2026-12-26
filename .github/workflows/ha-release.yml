@@ -1,0 +1,35 @@
+name: Publish HaloTV HA integration release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify tag matches manifest version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(python3 -c 'import json; print(json.load(open("custom_components/halotv/manifest.json"))["version"])')
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Tag $TAG does not match manifest.json version $VERSION" >&2
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            --title "HaloTV Home Assistant 集成 $RELEASE_TAG" \
+            --notes-file docs/releases/HA-INTEGRATION-1.0.0.md
