@@ -1,0 +1,6 @@
+{
+  "name": "HaloTV",
+  "content_in_root": false,
+  "homeassistant": "2024.4.0",
+  "country": "CN"
+}

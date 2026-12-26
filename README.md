@@ -94,7 +94,7 @@ Android 3.0 和 iOS 2.0 改进了设备发现、配对后的端口识别与重�
   <a href="https://github.com/Null9797/halo-tv/releases/tag/assistant-ios-v2.0"><picture><source media="(max-width: 660px)" srcset="docs/scenes/get-release-sm.svg"><img width="20%" src="docs/scenes/get-release.svg" alt="iOS 版 2.0 手机助手 GitHub 发行页"></picture></a>
 </p>
 
-[手机助手连接和使用指南](https://halo-tv.pages.dev/assistant/) · [SHA-256 校验值](https://halo-tv.pages.dev/assistant/SHA256SUMS.txt) · [Home Assistant 接入指南](docs/HOME_ASSISTANT.md)
+[手机助手连接和使用指南](https://halo-tv.pages.dev/assistant/) · [SHA-256 校验值](https://halo-tv.pages.dev/assistant/SHA256SUMS.txt) · [Home Assistant 接入指南（支持 HACS）](docs/HOME_ASSISTANT.md)
 
 <p align="center">
   <a href="website/assistant/install-android-3.0.webp"><img src="docs/scenes/android.webp" width="390" alt="Android 手机助手 3.0 连接电视"></a>

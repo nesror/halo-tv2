@@ -188,6 +188,18 @@ class TestIntegrationMapping(unittest.TestCase):
         manifest = json.loads((PKG_DIR / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["domain"], const.DOMAIN)
         self.assertTrue(manifest["config_flow"])
+        for key in ("domain", "documentation", "issue_tracker", "codeowners", "name", "version"):
+            self.assertTrue(manifest.get(key), f"Missing HACS/HA manifest key: {key}")
+
+    def test_hacs_metadata(self):
+        hacs = json.loads((ROOT / "hacs.json").read_text(encoding="utf-8"))
+        self.assertEqual(hacs["name"], "HaloTV")
+        self.assertFalse(hacs["content_in_root"])
+        icon = ROOT / "brand" / "icon.png"
+        self.assertTrue(icon.is_file())
+        self.assertEqual(icon.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+        workflow = ROOT / ".github" / "workflows" / "hacs.yml"
+        self.assertIn("hacs/action", workflow.read_text(encoding="utf-8"))
         for path in [PKG_DIR / "strings.json", *sorted((PKG_DIR / "translations").glob("*.json"))]:
             doc = json.loads(path.read_text(encoding="utf-8"))
             self.assertIn("config", doc)

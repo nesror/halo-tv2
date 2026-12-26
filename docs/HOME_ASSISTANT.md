@@ -19,11 +19,25 @@ Home Assistant ──HTTP(局域网)──> 电视 HaloTV PhoneServer (8790-8799
 
 ## 安装
 
+### 通过 HACS 添加（推荐）
+
+1. 在 Home Assistant 打开 [HACS 自定义存储库](https://my.home-assistant.io/redirect/hacs_repository/?owner=nesror&repository=halo-tv2&category=integration)，点右上角「⋮ → 自定义存储库」。
+2. 输入 `https://github.com/nesror/halo-tv2`，类别选择「集成」，添加。
+3. 在 HACS 集成列表中找到 **HaloTV**，点「下载」，按提示重启 Home Assistant。
+4. 重启后按下方「配置」步骤添加集成。
+
+> 仓库已提供 `hacs.json`、品牌图标与 HACS 校验工作流。当前未发布 GitHub Release，HACS 会跟踪默认分支；后续发布 Release 时，标签版本需与 `manifest.json` 中的 `version` 保持一致。
+
+### 手动安装
+
 1. 将仓库中的 `custom_components/halotv/` 整个目录复制到 HA 配置目录的 `custom_components/halotv/`。
 2. 重启 Home Assistant。
-3. 在电视进入「设置 → 手机扫码设置」，记下二维码下方的完整地址，形如 `http://192.168.1.20:8790/a1b2c3d4/`；其中路径令牌是电视随机生成的访问凭据。
-4. HA →「设置 → 设备与服务 → 添加集成 → 搜索 HaloTV」，填入该地址；如需在 HA 中执行家长操作（加时、修改规则、解锁），同时填写家长密码。
-5. 可在「选项」中调整轮询间隔（≥5 秒）、地址与家长密码。令牌变化或密码变更后若触发重新认证，按提示更新即可。
+
+### 配置
+
+1. 在电视进入「设置 → 手机扫码设置」，记下二维码下方的完整地址，形如 `http://192.168.1.20:8790/a1b2c3d4/`；其中路径令牌是电视随机生成的访问凭据。
+2. HA →「设置 → 设备与服务 → 添加集成 → 搜索 HaloTV」，填入该地址；如需在 HA 中执行家长操作（加时、修改规则、解锁），同时填写家长密码。
+3. 可在「选项」中调整轮询间隔（≥5 秒）、地址与家长密码。令牌变化或密码变更后若触发重新认证，按提示更新即可。
 
 > 家长密码仅保存在 HA 配置条目中，以 `X-Aerial-Pin` 请求头发送；启用 HA 的 HTTPS 与备份加密可避免内网明文传输风险。
 

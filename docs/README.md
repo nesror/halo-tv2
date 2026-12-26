@@ -12,7 +12,7 @@
 | 下载手机助手 | [Android 3.0](https://halo-tv.pages.dev/#assistant-android) · [iOS 2.0（需自签）](https://halo-tv.pages.dev/#assistant-ios) · [连接指南](https://halo-tv.pages.dev/assistant/) |
 | 安装与升级 | [安装教程](../INSTALL.md) · [5.4 更新说明](releases/RELEASE-5.4.md) · [安装包校验值](releases/SHA256SUMS-5.4.txt) |
 | 设置桌面守护 | [守护诊断工具](HALO_GUARD_TOOL.md) · [官网更新与守护指引](https://halo-tv.pages.dev/help/update-and-setup.html) |
-| 接入 Home Assistant | [标准自定义集成指南](HOME_ASSISTANT.md) · [集成源码](../custom_components/halotv/) |
+| 接入 Home Assistant | [标准自定义集成指南（支持 HACS）](HOME_ASSISTANT.md) · [集成源码](../custom_components/halotv/) |
 | 查询兼容性或反馈问题 | [常见问题](../FAQ.md) · [GitHub Issues](https://github.com/Null9797/halo-tv/issues) |
 | 查阅源码和许可 | [5.4 电视端完整源码 ZIP](https://github.com/Null9797/halo-tv/releases/download/v5.4-halo/HaloTV-5.4-source.zip) · [许可范围](../LICENSE-SCOPE.md) · [许可全文](../LICENSE-HaloTV.md) · [来源与致谢](NOTICE.md) |
 

@@ -20,7 +20,7 @@ HaloTV 基于 Aerial 二次开发，由 Null_ 整理发布，非 Aerial 原作�
 
 ## 可以用 Home Assistant 控制电视吗？
 
-可以。仓库提供标准 HA 自定义集成 `custom_components/halotv/`，通过电视扫码设置页的局域网地址接入，可代理手机管理页的全部能力（儿童模式与观看时长、壁纸屏保、桌面布局、天气城市、素材上传等），家长操作使用家长密码。无需手机常驻在线，也不改动电视 APK；ADB 安装和桌面守护授权仍需在手机助手完成。详见 [Home Assistant 接入指南](docs/HOME_ASSISTANT.md)（[English](docs/HOME_ASSISTANT.en.md)）。
+可以。仓库提供标准 HA 自定义集成 `custom_components/halotv/`，支持通过 HACS 添加自定义存储库 `https://github.com/nesror/halo-tv2`（类别选「集成」）安装，通过电视扫码设置页的局域网地址接入，可代理手机管理页的全部能力（儿童模式与观看时长、壁纸屏保、桌面布局、天气城市、素材上传等），家长操作使用家长密码。无需手机常驻在线，也不改动电视 APK；ADB 安装和桌面守护授权仍需在手机助手完成。详见 [Home Assistant 接入指南](docs/HOME_ASSISTANT.md)（[English](docs/HOME_ASSISTANT.en.md)）。
 
 ## 如何显示灵动岛里的音乐？
 

@@ -17,11 +17,25 @@ Home Assistant ──LAN HTTP──> HaloTV PhoneServer (ports 8790-8799)
 
 ## Installation
 
+### Add via HACS (recommended)
+
+1. Open [HACS custom repository](https://my.home-assistant.io/redirect/hacs_repository/?owner=nesror&repository=halo-tv2&category=integration) in Home Assistant and choose **⋮ → Custom repositories**.
+2. Enter `https://github.com/nesror/halo-tv2` and select **Integration** as the category.
+3. Find **HaloTV** in the HACS integration list, click **Download**, and restart Home Assistant when prompted.
+4. Continue with the configuration steps below.
+
+> This repository provides `hacs.json`, brand icons and a HACS validation workflow. No GitHub Release is published yet, so HACS tracks the default branch; when releases are published, the tag version must match `version` in `manifest.json`.
+
+### Manual installation
+
 1. Copy `custom_components/halotv/` from this repository into `<HA config>/custom_components/halotv/`.
 2. Restart Home Assistant.
-3. On the TV open **Settings → Phone QR Setup** and note the full URL below the QR code, e.g. `http://192.168.1.20:8790/a1b2c3d4/`. The token in the path is the TV's access credential.
-4. In HA go to **Settings → Devices & services → Add integration → HaloTV** and enter the URL. Enter the parental PIN too if you want HA to execute parent actions (extra viewing time, rule changes, unlocking).
-5. Use **Options** to change the polling interval (≥5 s), URL or PIN. If the token or PIN changes, complete the reauthentication flow.
+
+### Configuration
+
+1. On the TV open **Settings → Phone QR Setup** and note the full URL below the QR code, e.g. `http://192.168.1.20:8790/a1b2c3d4/`. The token in the path is the TV's access credential.
+2. In HA go to **Settings → Devices & services → Add integration → HaloTV** and enter the URL. Enter the parental PIN too if you want HA to execute parent actions (extra viewing time, rule changes, unlocking).
+3. Use **Options** to change the polling interval (≥5 s), URL or PIN. If the token or PIN changes, complete the reauthentication flow.
 
 > The parental PIN is stored in the HA config entry and sent in the `X-Aerial-Pin` header. Use HTTPS and encrypted backups for HA to protect it in transit and at rest.
 
