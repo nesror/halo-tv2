@@ -53,7 +53,7 @@ Connect your phone and TV to the same home network to install an official HaloTV
 | **Android 3.0** | Android 8.0 or later | [Choose a drive](https://halo-tv.pages.dev/#assistant-android) · [Source ZIP](https://halo-tv.pages.dev/assistant/HaloTV-Mobile-Assistant-3.0-source.zip) | [Release](https://github.com/Null9797/halo-tv/releases/tag/assistant-v3.0) |
 | **iOS 2.0** | iOS 16.0 or later. Self-sign the IPA before sideloading. | [Choose a drive](https://halo-tv.pages.dev/#assistant-ios) · [Source ZIP](https://halo-tv.pages.dev/assistant/HaloTV-Mobile-Assistant-iOS-2.0-source.zip) | [Release](https://github.com/Null9797/halo-tv/releases/tag/assistant-ios-v2.0) |
 
-[Setup guide (Chinese)](https://halo-tv.pages.dev/assistant/) · [SHA-256 checksums](https://halo-tv.pages.dev/assistant/SHA256SUMS.txt)
+[Setup guide (Chinese)](https://halo-tv.pages.dev/assistant/) · [SHA-256 checksums](https://halo-tv.pages.dev/assistant/SHA256SUMS.txt) · [Home Assistant integration](HOME_ASSISTANT.en.md)
 
 ## Everyday features
 

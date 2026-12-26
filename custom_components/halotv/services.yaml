@@ -1,0 +1,223 @@
+# Service descriptions for the HaloTV integration.
+# Every service accepts an optional entry_id to target one TV; omitted applies to all TVs.
+
+set_setting:
+  fields:
+    entry_id: {selector: {text: {}}}
+    key: {required: true, selector: {text: {}}}
+    value: {required: true, selector: {text: {}}}
+
+set_wallpaper:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+    review: {selector: {boolean: {}}}
+
+set_screensaver:
+  fields:
+    entry_id: {selector: {text: {}}}
+    mode:
+      required: true
+      selector:
+        select:
+          options: [aerial, bing_online, photos, flip_clock, videos, desktop_resume]
+
+set_focus_style:
+  fields:
+    entry_id: {selector: {text: {}}}
+    style:
+      required: true
+      selector:
+        select:
+          options: [standard, high_contrast, liquid_slide, classic_glass_slide]
+
+set_boolean:
+  fields:
+    entry_id: {selector: {text: {}}}
+    key:
+      required: true
+      selector:
+        select:
+          options: [wallpaperAlwaysMoves, showWeather, screensaverClock]
+    on: {required: true, selector: {boolean: {}}}
+
+delete_wallpaper:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+
+delete_video:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+
+set_weather_city:
+  fields:
+    entry_id: {selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+
+weather_auto:
+  fields:
+    entry_id: {selector: {text: {}}}
+
+set_app_name:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+
+set_source_name:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+
+set_source_device:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+    device: {required: true, selector: {text: {}}}
+
+set_source_pin:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+    pinned: {required: true, selector: {boolean: {}}}
+
+set_folder_name:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+
+layout:
+  fields:
+    entry_id: {selector: {text: {}}}
+    op:
+      required: true
+      selector:
+        select:
+          options: [move, movein, hide, unhide, folder, unfolder, ungroup]
+    key: {selector: {text: {}}}
+    target: {selector: {text: {}}}
+    folder: {selector: {text: {}}}
+
+icon_pick:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+    pick: {required: true, selector: {select: {options: [own]}}}
+
+icon_reset:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+
+avatar_image:
+  fields:
+    entry_id: {selector: {text: {}}}
+    content_b64: {required: true, selector: {text: {}}}
+    content_type: {selector: {text: {}}}
+
+avatar_remove:
+  fields:
+    entry_id: {selector: {text: {}}}
+
+upload_photo:
+  fields:
+    entry_id: {selector: {text: {}}}
+    file: {selector: {text: {}}}
+    content_b64: {selector: {text: {}}}
+    receipt: {default: true, selector: {boolean: {}}}
+
+upload_icon:
+  fields:
+    entry_id: {selector: {text: {}}}
+    app: {required: true, selector: {text: {}}}
+    file: {selector: {text: {}}}
+    content_b64: {selector: {text: {}}}
+
+upload_video:
+  fields:
+    entry_id: {selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+    content_b64: {required: true, selector: {text: {}}}
+    content_type: {selector: {text: {}}}
+
+upload_video_poster:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {required: true, selector: {text: {}}}
+    content_b64: {required: true, selector: {text: {}}}
+    content_type: {selector: {text: {}}}
+
+kids_allow:
+  fields:
+    entry_id: {selector: {text: {}}}
+    minutes: {required: true, selector: {number: {min: 0, max: 1440, step: 1}}}
+
+kids_unlock:
+  fields:
+    entry_id: {selector: {text: {}}}
+    pin: {required: true, selector: {text: {}}}
+
+kids_start:
+  fields:
+    entry_id: {selector: {text: {}}}
+
+kids_leave:
+  fields:
+    entry_id: {selector: {text: {}}}
+
+kids_config:
+  fields:
+    entry_id: {selector: {text: {}}}
+    pin: {selector: {text: {}}}
+    kind: {selector: {select: {options: [kids, elders]}}}
+    enabled: {selector: {boolean: {}}}
+    block: {selector: {boolean: {}}}
+    startup: {selector: {boolean: {}}}
+    editOnly: {selector: {boolean: {}}}
+    weekday: {selector: {number: {min: 0, max: 1440, step: 1}}}
+    weekend: {selector: {number: {min: 0, max: 1440, step: 1}}}
+    start: {selector: {number: {min: 0, max: 1439, step: 1}}}
+    end: {selector: {number: {min: 0, max: 1439, step: 1}}}
+    breakEvery: {selector: {number: {min: 0, max: 1440, step: 1}}}
+    breakMinutes: {selector: {number: {min: 0, max: 120, step: 1}}}
+    breakRequiresQuiz: {selector: {boolean: {}}}
+    quizDailyLimit: {selector: {number: {min: -1, max: 10, step: 1}}}
+    quizRewardMax: {selector: {number: {min: 1, max: 120, step: 1}}}
+    quizQuestionCount: {selector: {number: {min: 1, max: 10, step: 1}}}
+    quizPassCount: {selector: {number: {min: 1, max: 10, step: 1}}}
+    quizStage: {selector: {number: {min: 0, step: 1}}}
+    quizSubject: {selector: {number: {min: 0, step: 1}}}
+    elderReminderMinutes: {selector: {number: {min: 0, max: 1440, step: 1}}}
+    allowed: {selector: {text: {}}}
+
+kids_questions:
+  fields:
+    entry_id: {selector: {text: {}}}
+    fields: {required: true, selector: {object: {}}}
+
+bing_apply:
+  fields:
+    entry_id: {selector: {text: {}}}
+    date: {selector: {text: {}}}
+    category: {selector: {text: {}}}
+
+halo_video:
+  fields:
+    entry_id: {selector: {text: {}}}
+    id: {selector: {text: {}}}
+
+api_post:
+  fields:
+    entry_id: {selector: {text: {}}}
+    path: {required: true, selector: {text: {}}}
+    data: {selector: {object: {}}}
+    params: {selector: {object: {}}}
+    pin: {selector: {text: {}}}
+    content_b64: {selector: {text: {}}}
+    content_type: {selector: {text: {}}}
+    headers: {selector: {object: {}}}
+    timeout: {default: 10, selector: {number: {min: 1, max: 600, step: 1}}}

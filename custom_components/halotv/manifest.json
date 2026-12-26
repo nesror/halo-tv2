@@ -1,0 +1,11 @@
+{
+  "domain": "halotv",
+  "name": "HaloTV",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/nesror/halo-tv2/blob/main/docs/HOME_ASSISTANT.md",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

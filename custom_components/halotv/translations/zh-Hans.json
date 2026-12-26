@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 HaloTV",
+        "description": "填写电视「设置 → 手机扫码设置」二维码下方的完整地址，例如 http://192.168.1.20:8790/<token>/。家长密码可选，仅执行家长操作时使用。",
+        "data": {
+          "url": "HaloTV 地址",
+          "pin": "家长密码（可选）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新连接 HaloTV",
+        "description": "电视地址令牌或家长密码已变化，请更新连接信息。",
+        "data": {
+          "url": "HaloTV 地址",
+          "pin": "家长密码（可选）"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "请输入包含电视所示令牌的完整 HaloTV 地址。",
+      "cannot_connect": "无法连接电视，请确认 HaloTV 正在运行且设备处于同一局域网。",
+      "invalid_auth": "电视拒绝了地址令牌或家长密码。",
+      "unknown": "连接电视时发生未知错误。"
+    },
+    "abort": {
+      "already_configured": "这台 HaloTV 已经配置过。",
+      "reauth_successful": "HaloTV 连接已更新。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HaloTV 选项",
+        "data": {
+          "url": "HaloTV 地址",
+          "pin": "家长密码（可选）",
+          "scan_interval": "轮询间隔（秒）"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "请输入包含电视所示令牌的完整 HaloTV 地址。",
+      "cannot_connect": "无法连接电视。",
+      "invalid_auth": "电视拒绝了地址令牌或家长密码。"
+    }
+  }
+}
