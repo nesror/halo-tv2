@@ -22,6 +22,7 @@ PLATFORMS = (
     "binary_sensor",
     "button",
     "image",
+    "media_player",
     "number",
     "select",
     "sensor",

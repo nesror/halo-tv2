@@ -51,6 +51,8 @@ class HaloTvImage(HaloTvEntity, ImageEntity):
         content_type: str,
     ) -> None:
         super().__init__(coordinator, key, name)
+        # HA 2026.12 ImageEntity requires access_tokens initialized by its own __init__
+        ImageEntity.__init__(self, coordinator.hass)
         self._path = path
         self._attr_content_type = content_type
         self._attr_image_url = f"{coordinator.client.base_url}/{path}"

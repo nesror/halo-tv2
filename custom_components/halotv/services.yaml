@@ -39,7 +39,7 @@ set_boolean:
       selector:
         select:
           options: [wallpaperAlwaysMoves, showWeather, screensaverClock]
-    on: {required: true, selector: {boolean: {}}}
+    "on": {required: true, selector: {boolean: {}}}
 
 delete_wallpaper:
   fields:
