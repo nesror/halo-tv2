@@ -79,6 +79,7 @@ class HaloTvMediaPlayer(HaloTvEntity, MediaPlayerEntity):
 
     async def async_update(self) -> None:
         await self._tv.async_update()
+        self._attr_media_image_url = self._tv.entity_picture
 
     @property
     def supported_features(self) -> MediaPlayerEntityFeature:
@@ -106,17 +107,8 @@ class HaloTvMediaPlayer(HaloTvEntity, MediaPlayerEntity):
 
     @property
     def media_title(self) -> str | None:
-        """DLNA media title, or the active HaloTV wallpaper title."""
-        if self._tv.media_title:
-            return self._tv.media_title
-        data = self.coordinator.data or {}
-        selected = data.get("selected")
-        if not selected:
-            return None
-        for item in data.get("wallpapers") or []:
-            if isinstance(item, dict) and item.get("id") == selected:
-                return str(item.get("title") or selected)
-        return str(selected)
+        """TV device name, matching the xiaomi_tv integration."""
+        return self._tv.device_name
 
     @property
     def media_content_id(self) -> str | None:
@@ -130,10 +122,6 @@ class HaloTvMediaPlayer(HaloTvEntity, MediaPlayerEntity):
     @property
     def app_id(self) -> str | None:
         return self._tv.app_id
-
-    @property
-    def entity_picture(self) -> str | None:
-        return self._tv.entity_picture
 
     @property
     def source_list(self) -> list[str] | None:
@@ -273,4 +261,8 @@ class HaloTvMediaPlayer(HaloTvEntity, MediaPlayerEntity):
             attrs["version"] = halo["version"]
         if data.get("selected"):
             attrs["wallpaper"] = data["selected"]
+            for item in data.get("wallpapers") or []:
+                if isinstance(item, dict) and item.get("id") == data["selected"]:
+                    attrs["wallpaper_title"] = str(item.get("title") or data["selected"])
+                    break
         return attrs

@@ -200,6 +200,7 @@ class TvBridge:
         self.is_volume_muted: bool = False
         self.app_id: str | None = None
         self.app_name: str | None = None
+        self.device_name: str | None = None
         self.entity_picture: str | None = None
         self.source_list: list[str] = []
         self.apps: dict[str, str] = {}
@@ -221,6 +222,7 @@ class TvBridge:
                     self.entity_picture = None
                     self.app_id = None
                     self.app_name = None
+                    self.device_name = None
                     self.dlna.dlna = None
                 return
 
@@ -244,6 +246,10 @@ class TvBridge:
                     if name and package:
                         self.apps[name] = package
                 self.source_list = list(self.apps) + [m.upper() for m in self.sound_mode_list]
+
+            info = await self.client.getsysteminfo()
+            if info.get("devicename"):
+                self.device_name = str(info["devicename"])
 
             shot = await self.client.capturescreen()
             if shot:
